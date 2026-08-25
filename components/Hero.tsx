@@ -145,7 +145,7 @@ export default function Hero({ onOpenGift, isGiftOpened }: HeroProps) {
           {/* Animated GIF */}
           <div className="absolute -top-10 right-6 w-20 h-20 sm:w-24 sm:h-24 object-contain animate-bounce-slow">
             <Image
-              src="/assets/intro-DzUiguR4.webp"
+              src="/assets/ChatGPT Image Aug 25, 2026, 10_52_27 PM.png"
               alt="Decorative princess day animation"
               width={96}
               height={96}
@@ -167,7 +167,7 @@ export default function Hero({ onOpenGift, isGiftOpened }: HeroProps) {
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                 <path
                   d="M12 21s-6-4.35-8.5-6.5C1.85 12.73 3 9 6 8c2.28-.75 3.5 1 6 1s3.72-1.75 6-1c3 1 4.15 4.73 2.5 6.5C18 16.65 12 21 12 21z"
-                  fill="#f04299"
+                  
                 />
               </svg>
             </p>
@@ -182,7 +182,7 @@ export default function Hero({ onOpenGift, isGiftOpened }: HeroProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
             >
-              Hey Princess! 💕
+              Hi Tasya, My Princess!
             </motion.h1>
 
             <motion.div
@@ -192,8 +192,8 @@ export default function Hero({ onOpenGift, isGiftOpened }: HeroProps) {
               transition={{ delay: 0.4 }}
             >
               <p>
-                I Wanted to do something special for you, for this princess day,
-                so I made something special just for you...
+                I Wanted to do something special for you,
+                so I made something special for you...
               </p>
               <p className="pt-3">
                 <span className="font-semibold text-[#f04299]">
@@ -213,7 +213,7 @@ export default function Hero({ onOpenGift, isGiftOpened }: HeroProps) {
               whileTap={{ scale: 0.95 }}
               aria-label="Open my heart"
             >
-              Open My Heart 💖
+              Open This
             </motion.button>
 
             {/* Decorative element */}
@@ -233,7 +233,6 @@ export default function Hero({ onOpenGift, isGiftOpened }: HeroProps) {
         </motion.div>
 
         <div className="mt-8 text-xs text-[#9a4c73] text-center">
-          Made with love, only for you 💕
         </div>
       </div>
     </div>

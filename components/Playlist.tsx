@@ -7,6 +7,7 @@ import { showToast } from '@/lib/toast';
 
 interface PlaylistProps {
   onContinue?: () => void;
+  onTrackSelect?: (track: Track) => void;
 }
 
 interface Track {
@@ -20,28 +21,31 @@ interface Track {
 const tracks: Track[] = [
   {
     id: 1,
-    title: 'Dil Cheeze Tujhe Dedi',
-    description: 'You own this heart — dedicated to you 💞',
-    image: '/assets/music1.png',
-    audio: '/assets/music1-Bpgt1BZ5.mp3',
+    title: 'Tender Feeling',
+    description: 'There’s something so tender about you.',
+    image: '/assets/us4.png',
+    audio: '/assets/tender_feeling.mp3',
   },
   {
     id: 2,
-    title: 'If the world was ending',
-    description: "Even if the world ends, I'd still find you 🤍",
-    image: '/assets/music2.png',
-    audio: '/assets/music2-mdcMq3L1.mp3',
+    title: 'If this were the end of a movie',
+    description: "I hope we end up like Sophie and Howl.",
+    image: '/assets/us 6.png',
+    audio: '/assets/merry_go_round.mp3',
   },
   {
     id: 3,
-    title: 'Dil ka Jo Haal hai',
-    description: 'Tu Kaare Dil Bekarar 💞',
-    image: '/assets/music3.png',
-    audio: '/assets/music3-ClPh4k2q.mp3',
+    title: 'Somehow',
+    description: 'you feel like a story I’ve been waiting to read.',
+    image: '/assets/us7.png',
+    audio: '/assets/cwm.mp3',
   },
 ];
 
-export default function Playlist({ onContinue }: PlaylistProps) {
+export default function Playlist({
+  onContinue,
+  onTrackSelect,
+}: PlaylistProps) {
   const [currentTrack, setCurrentTrack] = useState<number | null>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -110,38 +114,15 @@ export default function Playlist({ onContinue }: PlaylistProps) {
     }
   };
 
-  const handleTrackClick = async (trackId: number) => {
-    // Stop all other tracks
-    Object.values(audioRefs.current).forEach((audio) => {
-      if (audio && audio !== audioRefs.current[trackId]) {
-        audio.pause();
-        audio.currentTime = 0;
-      }
-    });
+ const handleTrackClick = (trackId: number) => {
+  const selectedTrack = tracks.find(
+    (track) => track.id === trackId
+  );
 
-    const audio = audioRefs.current[trackId];
-    if (audio) {
-      try {
-        if (currentTrack === trackId && !audio.paused) {
-          // Pause if already playing
-          audio.pause();
-          setIsPlaying(false);
-        } else {
-          // Play the track
-          await audio.play();
-          setCurrentTrack(trackId);
-          setIsPlaying(true);
-        }
-      } catch (error) {
-        console.error('Error playing audio:', error);
-        // If autoplay is blocked, try to play on user interaction
-        if (error instanceof Error && error.name === 'NotAllowedError') {
-          // Request user interaction
-          showToast.error('Please click the play button to start the music');
-        }
-      }
-    }
-  };
+  if (!selectedTrack) return;
+
+  onTrackSelect?.(selectedTrack);
+};
 
   const handlePlayPause = async () => {
     if (currentTrack) {
@@ -226,7 +207,7 @@ export default function Playlist({ onContinue }: PlaylistProps) {
         <div className="flex items-center justify-center gap-3 mb-6">
           <div className="text-center">
             <h2 className="text-[#f04299] text-lg font-bold leading-tight">
-              A Dedicated Playlist For You
+              A Playlist For You
             </h2>
             <div className="text-xs text-[#9a4c73]">
               I Hope You&apos;ll Like It

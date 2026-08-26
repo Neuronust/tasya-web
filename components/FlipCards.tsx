@@ -19,24 +19,24 @@ interface Card {
 const cards: Card[] = [
   {
     id: 1,
-    image: '/assets/pic1.png',
-    message: 'I Love u Divya 💕',
+    image: '/assets/5556.jpg',
+    message: 'In our first meeting, I just thought you had such a colorful story. You were very attractive, energetic, and funny, and there was something about you that made me curious to know you more.',
     gradient: 'from-pink-200 to-purple-200',
     delay: 0,
   },
   {
     id: 2,
-    image: '/assets/pic2.png',
+    image: '/assets/5557.png',
     message:
-      "You don't even have to try — you just make everything around you feel lighter, warmer, better. ✨",
+      "In this moment, I think I was already attracted to you. There was something endearing about seeing you talk about what you’re passionate about. Never knew watching movies together could be this fun",
     gradient: 'from-blue-200 to-teal-200',
     delay: 0.2,
   },
   {
     id: 3,
-    image: '/assets/pic3.png',
+    image: '/assets/5558.png',
     message:
-      "The little things you do — your expressions, your laughter, the way you talk — they've all become my favorite details. 🌸",
+      "At this point, I think I was already falling in love.",
     gradient: 'from-yellow-200 to-orange-200',
     delay: 0.4,
   },
@@ -129,7 +129,7 @@ export default function FlipCards({ onRestart }: FlipCardsProps) {
               Some Special Cards For You
             </h2>
             <div className="text-xs text-[#9a4c73] mt-0.5">
-              Click each card to reveal a special message!
+              Click each card to reveal!
             </div>
           </div>
         </div>
@@ -228,7 +228,7 @@ export default function FlipCards({ onRestart }: FlipCardsProps) {
                 All Messages Unlocked!
               </h3>
               <p className="text-sm text-[#9a4c73] leading-relaxed">
-                Each message is a piece of my heart that belongs to you forever.
+                Each message has already been revealed
                 ✨
               </p>
               <div className="space-y-2.5 pt-1">
@@ -236,7 +236,7 @@ export default function FlipCards({ onRestart }: FlipCardsProps) {
                   onClick={handleOpenFinalLetter}
                   className="w-full inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#f04299] text-white font-semibold shadow-lg transition-all transform hover:scale-105 active:scale-95 hover:shadow-pink-300/50 focus:outline-none focus:ring-4 focus:ring-pink-300 text-sm cursor-pointer"
                 >
-                  Open the Final Letter 💌
+                  Open this
                 </button>
                 <button
                   onClick={handleStayHere}

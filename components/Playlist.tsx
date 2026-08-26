@@ -22,7 +22,7 @@ const tracks: Track[] = [
   {
     id: 1,
     title: 'Tender Feeling',
-    description: 'There’s something so tender about you.',
+    description: 'There&apos;s something so tender about you.',
     image: '/assets/us4.png',
     audio: '/assets/tender_feeling.mp3',
   },
@@ -36,7 +36,7 @@ const tracks: Track[] = [
   {
     id: 3,
     title: 'Somehow',
-    description: 'you feel like a story I’ve been waiting to read.',
+    description: 'you feel like a story I&apos;ve been waiting to read.',
     image: '/assets/us7.png',
     audio: '/assets/cwm.mp3',
   },

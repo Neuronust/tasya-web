@@ -169,7 +169,7 @@ export default function SealedLetter({
 
             {/* Always Yours */}
             <div className="text-lg sm:text-xl font-semibold text-[#1b0d14] mb-1">
-              <span className="text-[#c0396f]">I'm Yourss </span>
+              <span className="text-[#c0396f]">I&apos;m Yourss </span>
             </div>
 
             {/* Date */}

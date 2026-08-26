@@ -26,6 +26,7 @@ export default function FinalLetter({ onRestart }: FinalLetterProps) {
   });
 
   const [noText, setNoText] = useState('NO 👎');
+  const [noEscaping, setNoEscaping] = useState(false);
 
   const noTexts = [
     'NO 👎',
@@ -40,6 +41,8 @@ export default function FinalLetter({ onRestart }: FinalLetterProps) {
 
   const handleSeal = () => {
     if (isSealed) return;
+
+    setNoEscaping(true);  
 
     const particles: KissParticle[] = [];
 
@@ -256,7 +259,11 @@ export default function FinalLetter({ onRestart }: FinalLetterProps) {
 
                 {/* NO */}
                 <motion.button
-                  onMouseEnter={moveNoButton}
+                  onMouseEnter={() => {
+                    if (noEscaping) {
+                      moveNoButton();
+                    }
+                  }}
                   animate={{
                     x: noPosition.x,
                     y: noPosition.y,
